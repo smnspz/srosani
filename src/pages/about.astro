@@ -1,16 +1,23 @@
 ---
 import Base from "../layouts/Base.astro";
+import TimelineEntry from "../components/TimelineEntry.astro";
+import { timeline } from "../data/timeline";
 ---
 
 <Base title="About" description="Software engineer and musician. A bit about my journey.">
-  <!-- Page heading -->
   <h1>About</h1>
-  <!-- Professional journey section -->
-  <section>
-    <h2>Work</h2>
-  </section>
-  <!-- Musical journey section -->
-  <section>
-    <h2>Music</h2>
-  </section>
+  <!-- Timeline -->
+  <ol role="list" aria-label="Timeline" class="list-none">
+    {timeline.map((entry, i) => (
+      <TimelineEntry
+        image={entry.image}
+        alt={entry.alt}
+        date={entry.date}
+        isoDate={entry.isoDate}
+        story={entry.story}
+        isFirst={i === 0}
+        isLast={i === timeline.length - 1}
+      />
+    ))}
+  </ol>
 </Base>
