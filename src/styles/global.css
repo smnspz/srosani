@@ -1,3 +1,7 @@
 @import "tailwindcss";
 /* Enable Tailwind typography plugin for prose styling */
 @plugin "@tailwindcss/typography";
+
+@theme {
+    --font-hand: "Schoolbell", cursive;
+}
