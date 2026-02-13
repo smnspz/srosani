@@ -19,7 +19,9 @@ import { JOBS } from "../constants";
         JOBS.map((job, i) => (
           <div class="animate-entrance selection:bg-[#d4c4f0] selection:text-[#2d1f4e]" style={`animation-delay: ${(i + 2) * 100}ms`}>
             <div class="job-item group/job max-md:cursor-pointer transition-all duration-200 md:group-hover:blur-[2px] md:group-hover:opacity-70 md:hover:blur-none! md:hover:opacity-100!" data-job role="button" tabindex="0" aria-expanded="false">
-              <span class="font-semibold underline underline-offset-4 decoration-[#8a7e72] dark:decoration-[#9a9088]">{job.company}</span>
+              <span>
+                <span class="font-semibold underline underline-offset-4 decoration-[#8a7e72] dark:decoration-[#9a9088]">{job.company}</span> <span class="text-xs text-[#8a7e72] dark:text-[#9a9088]">- {job.location}</span>
+              </span>
               <div class="flex justify-between items-center mt-1">
                 <span class="text-[#8a7e72] dark:text-[#9a9088] text-sm">{job.role}</span>
                 <span class="text-[#8a7e72] dark:text-[#9a9088] text-sm">{job.period}</span>

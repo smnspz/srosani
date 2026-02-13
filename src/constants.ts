@@ -8,6 +8,7 @@ type Product = {
 
 type Job = {
   company: string;
+  location: string;
   role: string;
   period: string;
   url: string;
@@ -18,6 +19,7 @@ type Job = {
 export const JOBS: Job[] = [
   {
     company: "Aitek",
+    location: "Genova (GE)",
     role: "Software Engineer",
     period: "2025 - present ",
     url: "https://www.aitek.it/",
@@ -25,6 +27,7 @@ export const JOBS: Job[] = [
   },
   {
     company: "TAKAI",
+    location: "Milano (MI) / Remote",
     role: "Junior Developer",
     period: "2022 - 25'",
     url: "https://takai.it/",
@@ -35,6 +38,7 @@ export const JOBS: Job[] = [
   },
   {
     company: "Bee",
+    location: "US / Remote",
     role: "Intern",
     period: "2021 - 21'",
     url: "https://beefree.io/",
