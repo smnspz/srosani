@@ -1,4 +1,4 @@
-[![Deploy](https://github.com/smnspz/srosani/actions/workflows/deploy.yml/badge.svg)](https://github.com/smnspz/srosani/actions/workflows/deploy.yml)
+[![Build](https://github.com/smnspz/srosani/actions/workflows/build.yml/badge.svg)](https://github.com/smnspz/srosani/actions/workflows/build.yml)
 
 # smnspz
 
