@@ -49,6 +49,13 @@ jobs:
           mkdir -p ~/.ssh
           echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
+          cat > ~/cf-ssh-wrapper.sh <<WRAPPER
+          #!/bin/bash
+          export CF_ACCESS_CLIENT_ID='${{ secrets.CF_ACCESS_CLIENT_ID }}'
+          export CF_ACCESS_CLIENT_SECRET='${{ secrets.CF_ACCESS_CLIENT_SECRET }}'
+          exec cloudflared access ssh --hostname "\$1"
+          WRAPPER
+          chmod +x ~/cf-ssh-wrapper.sh
           cat > ~/.ssh/config <<EOF
           Host nuc
             HostName ${{ secrets.SSH_HOST }}
@@ -56,12 +63,9 @@ jobs:
             IdentityFile ~/.ssh/id_deploy
             IdentitiesOnly yes
             StrictHostKeyChecking accept-new
-            ProxyCommand cloudflared access ssh --hostname %h
+            ProxyCommand ~/cf-ssh-wrapper.sh %h
           EOF
 
       - name: Deploy on NUC
-        env:
-          TUNNEL_SERVICE_TOKEN_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
-          TUNNEL_SERVICE_TOKEN_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: |
           ssh nuc "cd ${{ env.DEPLOY_PATH }} && docker compose pull && docker compose up -d && docker image prune -f"
